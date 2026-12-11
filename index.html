@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JP Pizzaria</title>
+<meta name="description" content="JP Pizzaria — Pizzaria — em Distrito Industrial, Marília — nota 4,6">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6ede0%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2256%25%22%20text-anchor%3D%22middle%22%20font-family%3D%22serif%22%20font-size%3D%2234%22%20fill%3D%22%23241a15%22%3EJP%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&family=Karla:wght@400;500;600;700&display=swap">
+<style>
+:root{ --bg:#f6ede0; --fg:#241a15; --muted:#6e584a; --line:#dccbb2; --wine:#5a1d1d; --gold:#b08a3e; --display:'Fraunces', Georgia, serif; --body:'Karla', system-ui, sans-serif; }
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+header{padding:32px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+header .brand{font-family:var(--display);font-size:1.6rem;color:var(--wine)}
+nav a{color:var(--fg);text-decoration:none;margin-left:18px;font-weight:500;font-size:.95rem}
+.hero{padding:0 0 64px}
+.hero-photo,.hero-fallback{margin-top:32px;border-radius:6px;height:60vh;min-height:380px;background:#dccbb2;overflow:hidden;position:relative}
+.hero-fallback{display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:8rem;color:var(--wine)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.eyebrow{display:inline-block;font-family:var(--display);font-style:italic;color:var(--gold);font-size:1rem;margin-bottom:8px}
+h1{font-family:var(--display);font-size:clamp(2.6rem,5.5vw,4.4rem);line-height:1;margin:24px 0 22px;color:var(--wine);max-width:18ch}
+.name-long{font-size:clamp(2.2rem,4.5vw,3.4rem)}
+.intro{font-size:1.2rem;color:var(--muted);max-width:48ch;margin:0 0 28px;font-family:var(--display);font-style:italic}
+.btn{display:inline-block;padding:14px 26px;background:var(--wine);color:#fff;border-radius:4px;text-decoration:none;font-weight:600;border:none;cursor:pointer;font-size:1rem;letter-spacing:.03em}
+.proof{margin-top:18px;color:var(--gold);font-family:var(--display);font-style:italic}
+.proof strong{color:var(--wine);font-weight:700}
+section{padding:72px 0;border-top:1px solid var(--line)}
+section h2{font-family:var(--display);font-size:2.4rem;margin:0 0 28px;color:var(--wine);font-style:italic}
+.services{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.services li{padding:28px;background:#fff;border:1px solid var(--line);border-radius:6px}
+.services li strong{display:block;font-family:var(--display);font-size:1.3rem;margin-bottom:6px;color:var(--wine)}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.steps li{padding:28px;background:#fff;border:1px solid var(--line);border-radius:6px}
+.steps li .num{display:inline-block;background:var(--gold);color:#fff;width:36px;height:36px;border-radius:50%;text-align:center;line-height:36px;font-family:var(--display);margin-bottom:10px;font-size:1.2rem}
+.reviews{columns:3;column-gap:18px}
+.review{padding:28px;background:#fff;border:1px solid var(--line);border-radius:6px;break-inside:avoid;margin:0 0 18px}
+@media (max-width:1000px){.reviews{columns:2}}
+@media (max-width:640px){.reviews{columns:1}}
+.review-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--wine);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--display)}
+.review-head strong{display:block}
+.review-head .when,.review-head .rating{display:block;color:var(--muted);font-size:.85rem}
+.review blockquote{margin:0;white-space:pre-line;font-family:var(--display);font-style:italic}
+.hours{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.hours tr{border-bottom:1px solid var(--line)}
+.hours th,.hours td{text-align:left;padding:14px 16px;font-weight:400}
+.hours tr.is-today th{color:var(--wine);font-weight:700}
+.hours tr.is-closed{color:var(--muted)}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;color:var(--gold)}
+.faq-item{padding:18px 0;border-bottom:1px solid var(--line)}
+.faq-item summary{cursor:pointer;font-family:var(--display);font-size:1.15rem;color:var(--wine)}
+.faq-item p{margin:12px 0 0;color:var(--muted)}
+.cta{padding:96px 0;text-align:center;background:var(--wine);color:#fff;border-top:none}
+.cta h2{font-family:var(--display);color:#fff;font-style:italic}
+.cta .btn{background:var(--gold);color:#fff}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+</style>
+
+<style id="gm-extra-style">
+:root {
+  --g-bg: #f6ede0;
+  --g-ink: #241a15;
+  --g-muted: color-mix(in srgb, #241a15 50%, #f6ede0);
+  --g-line: color-mix(in srgb, #241a15 12%, #f6ede0);
+  --g-card: color-mix(in srgb, #f6ede0 70%, #241a15 4%);
+  --sans: 'Fraunces', 'Karla', system-ui, sans-serif;
+  --serif: 'Fraunces', Georgia, serif;
+}
+.gmx { font-family: var(--sans); width: min(1180px, calc(100% - 80px)); margin: 64px auto; }
+img { max-width: 100%; }
+.hero > * { min-width: 0; }
+@media (max-width: 860px) { .gmx { width: calc(100% - 48px); } }
+@media (max-width: 600px) { .gmx { width: calc(100% - 32px); } }
+.gmx h2 { font-family: var(--serif); font-size: 2rem; margin: 0 0 8px; color: var(--g-ink); }
+.gmx .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: var(--g-muted); margin-bottom: 6px; }
+.gmx .lead { color: var(--g-muted); margin: 0 0 24px; max-width: 64ch; }
+.gmx-gallery .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+@media (max-width: 600px) { .gmx-gallery .grid { grid-template-columns: 1fr; } }
+.gmx-shot { margin: 0; background: var(--g-card); border: 1px solid var(--g-line); border-radius: 14px; overflow: hidden; }
+.gmx-shot:first-child { grid-column: span 2; }
+@media (max-width: 600px) { .gmx-shot:first-child { grid-column: auto; } }
+.gmx-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.gmx-shot:hover img { transform: scale(1.035); }
+.gmx-shot figcaption { padding: 8px 12px; font-size: 13px; color: var(--g-muted); }
+.gmx-data .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 760px) { .gmx-data .cards { grid-template-columns: 1fr; } }
+.gmx-card { padding: 16px; border: 1px solid var(--g-line); border-radius: 14px; background: var(--g-card); min-width: 0; overflow-wrap: anywhere; }
+.gmx-card-wide { grid-column: span 2; }
+@media (max-width: 760px) { .gmx-card-wide { grid-column: auto; } }
+.gmx-card h3 { font-family: var(--serif); margin: 0 0 10px; font-size: 1.1rem; }
+.gmx-card p, .gmx-card li { font-size: 14px; color: var(--g-ink); }
+.gmx-card ul { padding-left: 18px; margin: 6px 0; }
+.gmx-rating { display: flex; align-items: baseline; gap: 8px; font-family: var(--serif); }
+.gmx-rating .num { font-size: 2.4rem; font-weight: 700; }
+.gmx-rating .stars { color: var(--g-muted); }
+.gmx-bars { display: grid; grid-template-columns: 60px 1fr 40px; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; }
+.gmx-bars .bar { height: 8px; background: var(--g-line); border-radius: 4px; overflow: hidden; }
+.gmx-bars .bar > i { display: block; height: 100%; background: var(--g-ink); }
+.gmx-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+.gmx-chips li { padding: 4px 10px; border: 1px solid var(--g-line); border-radius: 999px; font-size: 12px; }
+.gmx-attrib { margin-top: 18px; font-size: 12px; color: var(--g-muted); }
+.gmx-more { margin-top: 18px; border: 1px solid var(--g-line); border-radius: 14px; padding: 14px 18px; background: var(--g-card); }
+.gmx-more summary { cursor: pointer; color: var(--g-ink); font-size: 14px; }
+.gmx-more .grid { margin-top: 14px; }
+details.gmx-technical { font-size: 12px; color: var(--g-muted); }
+details.gmx-technical summary { cursor: pointer; padding: 8px 0; }
+.gmx-btns a { display: inline-block; margin-right: 8px; margin-top: 6px; padding: 6px 10px; border: 1px solid var(--g-line); border-radius: 999px; text-decoration: none; color: var(--g-ink); font-size: 12px; }
+@media (max-width: 640px) {
+  header { flex-wrap: wrap; align-items: flex-start; gap: 8px 16px; }
+  header nav { width: 100%; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  header nav a { margin-left: 0; }
+}
+</style></head>
+<body>
+<div class="wrap">
+<header><div class="brand">JP Pizzaria</div><nav><a href="#sobre">Sobre</a><a href="#casa">A casa</a><a href="#avaliacoes">Avaliacoes</a><a href="#faq">FAQ</a></nav></header>
+
+<section class="hero">
+  <span class="eyebrow">Restaurante · Distrito Industrial, Marília</span>
+  <h1 class="">JP Pizzaria: a cozinha que vira conversa</h1>
+  <p class="intro">Em Distrito Industrial, Marília, comemos o que e feito no dia, com calma.</p>
+  <a href="#contato" class="btn">Reservar mesa</a>
+  <p class="proof"><strong>4,6</strong> com 402 avaliacoes no Google</p>
+  <div><img class="hero-photo" src="assets/foto-1.jpg" alt="JP Pizzaria" loading="eager" decoding="async"></div>
+</section>
+
+<section id="sobre"><h2>A casa</h2><p class="intro">Em Distrito Industrial, Marília, comemos o que e feito no dia, com calma.</p></section>
+
+<section id="casa"><h2>A casa</h2><ul class="services"><li><strong>Almoco</strong><span>Prato do dia e executivo, com opcoes.</span></li><li><strong>Jantar</strong><span>Carta atualizada pela cozinha.</span></li><li><strong>Eventos</strong><span>Reserva para grupos pequenos e medios.</span></li><li><strong>Menu degustacao</strong><span>Sequencia da casa, sob agendamento.</span></li></ul></section>
+
+<section id="passos"><h2>Como funciona</h2><ol class="steps"><li><span class="num">1</span><div class="step-body"><strong>Reserva</strong><div>Por WhatsApp ou telefone.</div></div></li><li><span class="num">2</span><div class="step-body"><strong>Chegada</strong><div>Mesa pronta, sem espera.</div></div></li><li><span class="num">3</span><div class="step-body"><strong>Volta</strong><div>A cozinha lembra o que voce gosta.</div></div></li></ol></section>
+
+<section id="avaliacoes"><h2>O que dizem os clientes</h2><div class="reviews"><figure class="review">
+      <div class="review-head"><span class="avatar">FR</span><div><strong>Fabrício Rigon</strong><span class="when">3 anos atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Proposta muito boa, onde você pode optar por pedir a pizza inteira ou fatias avulsas de cada sabor.<br>São mega caprichadas, bem recheadas, tudo novinho.<br>Preço bem acessível e pedaços bem generosos.<br>O atendimento na mesa é bom, as vezes pelo próprio pizzaiolo. Caso você peça mais de uma fatia por pessoa para agilizar, deixam aquecendo no forno enquanto as primeiras são servidas.<br>Atenção ao pedir copo com limão, pois é cobrado a parte (R$ 1,00 por copo), porém em boa quantidade.</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">TL</span><div><strong>Tainara Letícia</strong><span class="when">7 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Primeira vez na cidade e no comércio, e fomos muito bem recebidos parabéns Zé você e seus funcionários são extremamente maravilhosos ótimo atendimento super recomendo ❤️ muito atencioso</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">MR</span><div><strong>Marcelo Romantini</strong><span class="when">2 semanas atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Pizza boa , apesar dos valores altos</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">TS</span><div><strong>Taynara Siqueira</strong><span class="when">Editado 8 anos atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Lugar agradável para família,bons preços e ótimos lanches e porções</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">JA</span><div><strong>Jose Antonio da Silva</strong><span class="when">2 anos atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Local  bem arrumado,organizado,limpo,cuidado,tudo feito com bom gosto,comida muito boa,lanches uma delícia....</blockquote>
+    </figure></div></section>
+
+<section id="horarios"><h2>Horarios</h2><table class="hours">
+    <tbody><tr class=" is-closed"><th>Segunda</th><td>Fechado</td></tr><tr class=" is-closed"><th>Terca</th><td>Fechado</td></tr><tr class=" "><th>Quarta</th><td>18:00–00:00</td></tr><tr class=" "><th>Quinta</th><td>18:00–00:00</td></tr><tr class="is-today "><th>Sexta <em>hoje</em></th><td>18:00–00:00</td></tr><tr class=" is-closed"><th>Sabado</th><td>Fechado</td></tr><tr class=" "><th>Domingo</th><td>18:00–00:00</td></tr></tbody>
+  </table></section>
+
+<section id="comodidades"><h2>Comodidades</h2><ul class="chips"><li>Assento com acessibilidade para pessoas em cadeira de rodas</li><li>Banheiro com acessibilidade para pessoas em cadeira de rodas</li><li>Entrada com acessibilidade para pessoas em cadeira de rodas</li><li>Estacionamento com acessibilidade para pessoas em cadeira de rodas</li></ul></section>
+
+<section id="faq"><h2>Perguntas frequentes</h2><details class="faq-item"><summary>Abre no domingo?</summary><p>Consulte os horarios atualizados na pagina.</p></details><details class="faq-item"><summary>Aceita cartao?</summary><p>Sim, e Pix.</p></details><details class="faq-item"><summary>Tem opcao vegetariana?</summary><p>Consulte o menu da semana.</p></details></section>
+
+<main></main>
+
+    <section class="gmx gmx-gallery" id="fotos">
+      <div class="kicker">Google Maps · 13 fotos</div>
+      <h2>Fotos publicas do JP Pizzaria no Google Maps</h2>
+      <p class="lead">Capa, fotos do perfil e fotos anexadas as avaliacoes, como estao no Google.</p>
+      <details class="gmx-more"><summary>Ver as 13 fotos publicas</summary><div class="grid">
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8Wg3lqbEOkhIHGUrP67rMRWOuw4ksqWRBiu_oUQbjYSMQ8FnLlda2_vVZjlRvk6hjzSdeFn2lZFWeWmWmvZlleQMNhy-__uTMqIBzNtulWndJXzJd39jvm-UqmpsF0wMsU9gHLWeVg=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-1.jpg" alt="JP Pizzaria — Foto publica (destaque)" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto principal do Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WhLMPSg2BSqD9EETz5wE_EhEHLQES59AG-Q8tzfsBod8-GNsasToPg3sYHXnGpBIUIehNNHiUiOPFuf3lGprZMo3_SjQjwaDBvTkS4grh8-O6-lNTo00IyJOeEpud-NaYwVapp4=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-2.jpg" alt="JP Pizzaria — Foto de Taynara Siqueira no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Taynara Siqueira no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WhAFj9CX-eDrFQRGyzwfV_QjdlaZiu-vAHNHw1Wseud9zdsieer1tW5UXaOkCRUt6DxZYRMxiUL6ANapT5C0UUL9UMHpgI4qbaH6klbJ6X2I9M6XJDtlf1iI8UXewMR1dGlycoL=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-3.jpg" alt="JP Pizzaria — Foto de Taynara Siqueira no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Taynara Siqueira no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8Wgp9AP2B4O_dPCl0j46azjxFp4rG-koKax4PJJLU1iPqDsodSL8teZ9yQh-4UI_DSSiSdduVz8DGAeD007-M8BfvHlKW_VFjVp903qhMOzPlvZLd90B3f767DoMoBuJJ1oHvMqN=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-4.jpg" alt="JP Pizzaria — Foto de Taynara Siqueira no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Taynara Siqueira no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WjB3zIBshUeehd6GnxioyHvnT22nFAAni_n095h4IZyrKCTIytZFRyWM8YdnYnzCzst88bX0qD0w7QP50LNhZ_lhH7SF-4pTNNpPovsEmHv9QVlsfZVmaQHEGyjvm9yDYODW5bZ=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-5.jpg" alt="JP Pizzaria — Foto de Taynara Siqueira no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Taynara Siqueira no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WjjueYm4MtdJq63Md38c6eDWOF4mLWr4m05izrEmh3veEEo-spLl0z1KT-JTY-4jZz3OqcqQ_uq3vYem_Ws7BHf_Veg-UhTtgoCqkCHH1zBa5ut0SqHl9fWuZ7mSjBrgxOmOfs=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-6.jpg" alt="JP Pizzaria — Foto de Taynara Siqueira no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Taynara Siqueira no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WhWDMVdqfD0LMsz9CV0_S-Tgt6un4ZARvZ-DyrC-1DtRvbQ81OVR6GlnZcdhK93Be-zMjwFPd_hi5zG7KxWXt8wSRO3rFOCIk3y6Q8xs5TBrygjeN3Mhke7-VPjOfuHGXhKae-v=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-7.jpg" alt="JP Pizzaria — Foto de Taynara Siqueira no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Taynara Siqueira no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8Wh4r8JOQlhFv6sXHNp3VlpETes-BfZSQ77FA-i-KM2-UMpNumjUa7_gICNH34BWr7pURS7WfOz2Xh08oUDLQ8eO8Ydcl7_-4Sbbl8VuvUMJGR3y4SbLpqxunYOuxpSR-wf7CF4=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-8.jpg" alt="JP Pizzaria — Foto de Jose Antonio da Silva no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Jose Antonio da Silva no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WhmLhcE88eszBLBQr5PTHXw4TVflaEY-PH8OgXd-5yolxFch1gE7Sonw__wCscpndeZixnlCf3mdz34RCqWLwcJRk4f4QwuL8NskgTyItztUdI2VKWTlsMB7ENv3y8qoldGRw1M=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-9.jpg" alt="JP Pizzaria — Foto de Fabrício Rigon no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Fabrício Rigon no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WiwJVW67tmCBBu5pWg_X3v-OGo2Xl8Xbrib_LHivwdUr4MmLbADH5VuICKcMTgP3mXdEZJgxVjLUvi09NSHAC-oCEMNqYRmJKFhze9rNmFdJ1IHepMfpf8Nuk6vH6gFee_m_ApBUg=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-10.jpg" alt="JP Pizzaria — Foto de Fabrício Rigon no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Fabrício Rigon no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WjueDlM8Z3jYitJRMHm6bWxjmxVM_5fAgX4Z44UjOjtI5d22SL2gnAFi9XbmxHrRGdVkfDs65dK0BicvM80Gl-F5d1i6lREE8s8g28iZT2bj_jeJf7Dkz7jV7IWYOITBhZuO7Lf=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-11.jpg" alt="JP Pizzaria — Foto de Fabrício Rigon no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Fabrício Rigon no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/a/ACg8ocLZ3vM4xuDWfV38xw7l0xb7RR_7XcUQQgPMR-VutOLts3Siwr9e=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-12.png" alt="JP Pizzaria — Foto de Tainara Letícia no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Tainara Letícia no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/a-/ALV-UjUXxzt-tkQnt3qidv_kYPehChczdaBgwqZttiZKhFHPvFYKzKO6=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-13.jpg" alt="JP Pizzaria — Foto de Marcelo Romantini no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Marcelo Romantini no Google Maps</figcaption>
+          </figure></div></details>
+      <p class="gmx-attrib">Atribuicao: fotos publicas do Google Maps. Clique para abrir em tamanho maior.</p>
+    </section>
+    <section class="gmx gmx-data" id="ficha-google">
+      <div class="kicker">Ficha publica do Google Maps</div>
+      <h2>Informacoes verificadas no Google</h2>
+      <p class="lead">O que o Google mostra quando alguem pesquisa por este negocio. A ficha e parte do site.</p>
+      <div class="cards">
+      <div class="gmx-card gmx-card-wide">
+        <h3>Localizacao</h3>
+        <p>R. Benedito Alves Delfino, 432, Distrito Industrial, Marília - São Paulo, 17512-043</p>
+        <p><strong>Plus Code:</strong> R2GM+4W Distrito Industrial, Marília - SP</p>
+        <p><strong>Coordenadas:</strong> -22.1747065, -49.9652222</p>
+        <div class="gmx-btns">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=-22.1747065,-49.9652222" target="_blank" rel="noopener">Tracar rota</a>
+          <a href="https://www.google.com/maps/place/JP+Pizzaria/@-22.2172,-49.95001,13z/data=!4m6!3m5!1s0x94bfd69afdd779a3:0x9d9e166f1fbed3cf!8m2!3d-22.1747065!4d-49.9652222!16s%2Fg%2F11bw7cwd7w?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Abrir no Google Maps</a>
+          
+        </div>
+      </div>
+      <div class="gmx-card">
+        <h3>Contato</h3>
+        <p><strong>Telefone:</strong> <a href="tel:14998241002">(14) 99824-1002</a></p>
+        <p><strong>WhatsApp:</strong> <a href="https://wa.me/5514998241002" target="_blank" rel="noopener">(14) 99824-1002</a></p>
+        
+        
+      </div>
+      <div class="gmx-card">
+        <h3>Categorias no Google</h3>
+        <ul><li>Pizzaria</li><li>Restaurante italiano</li></ul>
+      </div>
+      <div class="gmx-card gmx-card-wide">
+        <h3>Horarios da semana</h3>
+        <table style="width:100%;border-collapse:collapse">
+          <tbody><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Segunda</th><td style="padding:6px 8px;color:var(--g-muted)">Fechado</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Terca</th><td style="padding:6px 8px;color:var(--g-muted)">Fechado</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Quarta</th><td style="padding:6px 8px;color:var(--g-ink)">18:00–00:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Quinta</th><td style="padding:6px 8px;color:var(--g-ink)">18:00–00:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Sexta (hoje)</th><td style="padding:6px 8px;color:var(--g-ink)">18:00–00:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Sabado</th><td style="padding:6px 8px;color:var(--g-muted)">Fechado</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Domingo</th><td style="padding:6px 8px;color:var(--g-ink)">18:00–00:00</td></tr></tbody>
+        </table>
+      </div>
+      <div class="gmx-card">
+        <h3>Reputacao no Google</h3>
+        <div class="gmx-rating"><span class="num">4,6</span><span class="stars">★★★★★</span></div>
+        <p>402 avaliacoes</p>
+        
+          <div class="gmx-bars"><span>5★</span><span class="bar"><i style="width:77%"></i></span><span style="text-align:right;color:var(--g-muted)">77%</span></div>
+        
+          <div class="gmx-bars"><span>4★</span><span class="bar"><i style="width:13%"></i></span><span style="text-align:right;color:var(--g-muted)">13%</span></div>
+        
+          <div class="gmx-bars"><span>3★</span><span class="bar"><i style="width:4%"></i></span><span style="text-align:right;color:var(--g-muted)">4%</span></div>
+        
+          <div class="gmx-bars"><span>2★</span><span class="bar"><i style="width:1%"></i></span><span style="text-align:right;color:var(--g-muted)">1%</span></div>
+        
+          <div class="gmx-bars"><span>1★</span><span class="bar"><i style="width:5%"></i></span><span style="text-align:right;color:var(--g-muted)">5%</span></div>
+        
+        <p><a href="https://www.google.com/maps/place/JP+Pizzaria/@-22.2172,-49.95001,13z/data=!4m6!3m5!1s0x94bfd69afdd779a3:0x9d9e166f1fbed3cf!8m2!3d-22.1747065!4d-49.9652222!16s%2Fg%2F11bw7cwd7w?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Ler todas as avaliacoes</a></p>
+      </div>
+      <div class="gmx-card">
+        <h3>Comodidades e servicos</h3>
+        <ul class="gmx-chips"><li>Assento com acessibilidade para pessoas em cadeira de rodas</li><li>Banheiro com acessibilidade para pessoas em cadeira de rodas</li><li>Entrada com acessibilidade para pessoas em cadeira de rodas</li><li>Estacionamento com acessibilidade para pessoas em cadeira de rodas</li></ul>
+      </div>
+    <div class="gmx-card gmx-card-wide">
+      <details class="gmx-technical">
+        <summary>Dados tecnicos do perfil</summary>
+        <p><strong>Place ID:</strong> ChIJo3nX_ZrWv5QRz9O-H28Wnp0<br><strong>CID:</strong> 11357539976804750287<br><strong>Data ID:</strong> 0x94bfd69afdd779a3:0x9d9e166f1fbed3cf<br><strong>Fuso:</strong> America/Sao_Paulo<br><strong>Proprietario:</strong> JP Pizzaria (proprietário)</p>
+      </details>
+    </div></div>
+      <p class="gmx-attrib">Fonte: perfil publico no Google Maps, consultado em 11/12/2026.</p>
+    </section><section class="cta" id="contato"><h2>Reservar mesa</h2><a href="https://wa.me/5514998241002" class="btn">Reservar mesa</a></section>
+<footer><div>© 2026 JP Pizzaria — Distrito Industrial, Marília</div><div><a href="https://www.google.com/maps/place/JP+Pizzaria/@-22.2172,-49.95001,13z/data=!4m6!3m5!1s0x94bfd69afdd779a3:0x9d9e166f1fbed3cf!8m2!3d-22.1747065!4d-49.9652222!16s%2Fg%2F11bw7cwd7w?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" style="color:inherit">Ver no Google Maps</a></div></footer>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"JP Pizzaria","telephone":"(14) 99824-1002","address":{"@type":"PostalAddress","streetAddress":"R. Benedito Alves Delfino, 432","addressLocality":"Marília","addressRegion":"São Paulo","postalCode":"17512-043","addressCountry":"BR"},"aggregateRating":{"@type":"AggregateRating","ratingValue":4.6,"reviewCount":402},"image":["assets/foto-1.jpg","assets/foto-2.jpg","assets/foto-3.jpg","assets/foto-4.jpg","assets/foto-5.jpg","assets/foto-6.jpg","assets/foto-7.jpg","assets/foto-8.jpg","assets/foto-9.jpg","assets/foto-10.jpg","assets/foto-11.jpg","assets/foto-12.png","assets/foto-13.jpg"],"geo":{"@type":"GeoCoordinates","latitude":-22.1747065,"longitude":-49.9652222},"sameAs":["https://www.google.com/maps/place/JP+Pizzaria/@-22.2172,-49.95001,13z/data=!4m6!3m5!1s0x94bfd69afdd779a3:0x9d9e166f1fbed3cf!8m2!3d-22.1747065!4d-49.9652222!16s%2Fg%2F11bw7cwd7w?hl=pt&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"],"hasMap":"https://www.google.com/maps/place/JP+Pizzaria/@-22.2172,-49.95001,13z/data=!4m6!3m5!1s0x94bfd69afdd779a3:0x9d9e166f1fbed3cf!8m2!3d-22.1747065!4d-49.9652222!16s%2Fg%2F11bw7cwd7w?hl=pt&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D","identifier":"ChIJo3nX_ZrWv5QRz9O-H28Wnp0 / 11357539976804750287 / 0x94bfd69afdd779a3:0x9d9e166f1fbed3cf","knowsAbout":["Pizzaria","Restaurante italiano"],"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Assento com acessibilidade para pessoas em cadeira de rodas","value":true},{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Banheiro com acessibilidade para pessoas em cadeira de rodas","value":true},{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Entrada com acessibilidade para pessoas em cadeira de rodas","value":true},{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Estacionamento com acessibilidade para pessoas em cadeira de rodas","value":true}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"18:00","closes":"00:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"18:00","closes":"00:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"18:00","closes":"00:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"18:00","closes":"00:00"}],"review":[{"@type":"Review","author":{"@type":"Person","name":"Fabrício Rigon"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Proposta muito boa, onde você pode optar por pedir a pizza inteira ou fatias avulsas de cada sabor.\nSão mega caprichadas, bem recheadas, tudo novinho.\nPreço bem acessível e pedaços bem generosos.\nO atendimento na mesa é bom, as vezes pelo próprio pizzaiolo. Caso você peça mais de uma fatia por pessoa para agilizar, deixam aquecendo no forno enquanto as primeiras são servidas.\nAtenção ao pedir copo com limão, pois é cobrado a parte (R$ 1,00 por copo), porém em boa quantidade.","datePublished":"2023-09-20T02:14:27.25414Z"},{"@type":"Review","author":{"@type":"Person","name":"Tainara Letícia"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Primeira vez na cidade e no comércio, e fomos muito bem recebidos parabéns Zé você e seus funcionários são extremamente maravilhosos ótimo atendimento super recomendo ❤️ muito atencioso","datePublished":"2026-04-24T23:28:26.366598Z"},{"@type":"Review","author":{"@type":"Person","name":"Marcelo Romantini"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Pizza boa , apesar dos valores altos","datePublished":"2026-11-21T01:09:03.422906Z"},{"@type":"Review","author":{"@type":"Person","name":"Taynara Siqueira"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Lugar agradável para família,bons preços e ótimos lanches e porções","datePublished":"2018-04-14T03:31:29.382Z"},{"@type":"Review","author":{"@type":"Person","name":"Jose Antonio da Silva"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Local  bem arrumado,organizado,limpo,cuidado,tudo feito com bom gosto,comida muito boa,lanches uma delícia....","datePublished":"2024-06-11T15:14:50.895591Z"}]}</script>
+</body>
+</html>
